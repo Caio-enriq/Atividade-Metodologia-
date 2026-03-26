@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SportPulse - Sua plataforma completa de notícias esportivas. Futebol, NBA, Vôlei e muito mais.">
+    <title>SportPulse | Notícias Esportivas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="header__inner">
+            <!-- Logo + Navigation -->
+            <div class="header__left">
+                <a href="#" class="header__logo" id="logo">
+                    <span class="logo__icon">⚡</span>
+                    <span class="logo__text">Sport<span class="logo__accent">Pulse</span></span>
+                </a>
+                <nav class="header__nav" id="main-nav">
+                    <a href="#" class="nav__link nav__link--active" data-category="futebol">
+                        <span class="nav__icon">⚽</span> Futebol
+                    </a>
+                    <a href="#" class="nav__link" data-category="nba">
+                        <span class="nav__icon">🏀</span> NBA
+                    </a>
+                    <a href="#" class="nav__link" data-category="volei">
+                        <span class="nav__icon">🏐</span> Vôlei
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Login Area -->
+            <div class="header__right">
+                <div class="login-area" id="login-area">
+                    <!-- Default: Login Button -->
+                    <button class="login-btn" id="login-toggle-btn" aria-label="Abrir login">
+                        <span class="login-btn__icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </span>
+                        Entrar
+                    </button>
+
+                    <!-- Login Dropdown -->
+                    <div class="login-dropdown" id="login-dropdown">
+                        <div class="login-dropdown__header">
+                            <h3>Acesse sua conta</h3>
+                            <button class="login-dropdown__close" id="login-close-btn" aria-label="Fechar login">✕</button>
+                        </div>
+                        <form class="login-form" id="login-form">
+                            <div class="form-group">
+                                <label for="login-user">Usuário</label>
+                                <input type="text" id="login-user" placeholder="Digite seu usuário" required autocomplete="username">
+                            </div>
+                            <div class="form-group">
+                                <label for="login-pass">Senha</label>
+                                <input type="password" id="login-pass" placeholder="Digite sua senha" required autocomplete="current-password">
+                            </div>
+                            <button type="submit" class="form-submit" id="login-submit-btn">Entrar</button>
+                            <a href="#" class="forgot-password" id="forgot-password-link">Esqueci a senha</a>
+                        </form>
+
+                        <!-- Forgot Password Panel -->
+                        <div class="forgot-panel" id="forgot-panel" style="display:none;">
+                            <p class="forgot-panel__text">Digite seu e-mail para recuperar a senha:</p>
+                            <form class="forgot-form" id="forgot-form">
+                                <div class="form-group">
+                                    <label for="forgot-email">E-mail</label>
+                                    <input type="email" id="forgot-email" placeholder="seu@email.com" required>
+                                </div>
+                                <button type="submit" class="form-submit">Recuperar senha</button>
+                                <a href="#" class="back-to-login" id="back-to-login">← Voltar ao login</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+
+        <!-- Section Label -->
+        <div class="section-header" id="section-header">
+            <div class="section-header__inner">
+                <h2 class="section-title">
+                    <span class="section-title__bar"></span>
+                    Notícias em Destaque
+                </h2>
+                <p class="section-subtitle">As últimas notícias do mundo esportivo</p>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- News Grid (Left) -->
+            <section class="news-grid" id="news-grid">
+                <article class="news-card" id="news-card-1">
+                    <div class="news-card__image" style="background-image: url('img/news1.png')"></div>
+                    <div class="news-card__overlay"></div>
+                    <div class="news-card__content">
+                        <span class="news-card__badge">Futebol</span>
+                        <h3 class="news-card__title">Flamengo vence clássico e assume a liderança do Brasileirão</h3>
+                        <p class="news-card__subtitle">Rubro-Negro domina o jogo e marca dois gols decisivos nos minutos finais</p>
+                        <time class="news-card__date" datetime="2026-03-26">26 de Março, 2026</time>
+                    </div>
+                </article>
+
+                <article class="news-card" id="news-card-2">
+                    <div class="news-card__image" style="background-image: url('img/news2.png')"></div>
+                    <div class="news-card__overlay"></div>
+                    <div class="news-card__content">
+                        <span class="news-card__badge badge--nba">NBA</span>
+                        <h3 class="news-card__title">Lakers surpreendem e batem os Celtics em jogo histórico</h3>
+                        <p class="news-card__subtitle">LeBron lidera com triple-double espetacular e quebrando recordes na temporada</p>
+                        <time class="news-card__date" datetime="2026-03-25">25 de Março, 2026</time>
+                    </div>
+                </article>
+
+                <article class="news-card" id="news-card-3">
+                    <div class="news-card__image" style="background-image: url('img/news3.png')"></div>
+                    <div class="news-card__overlay"></div>
+                    <div class="news-card__content">
+                        <span class="news-card__badge badge--volei">Vôlei</span>
+                        <h3 class="news-card__title">Brasil garante vaga nas Olimpíadas após vitória emocionante</h3>
+                        <p class="news-card__subtitle">Seleção brasileira vira o jogo no tie-break e garante classificação em Paris</p>
+                        <time class="news-card__date" datetime="2026-03-24">24 de Março, 2026</time>
+                    </div>
+                </article>
+
+                <article class="news-card" id="news-card-4">
+                    <div class="news-card__image" style="background-image: url('img/news4.png')"></div>
+                    <div class="news-card__overlay"></div>
+                    <div class="news-card__content">
+                        <span class="news-card__badge">Futebol</span>
+                        <h3 class="news-card__title">Neymar retorna aos gramados e marca em estreia pelo Santos</h3>
+                        <p class="news-card__subtitle">Craque brasileiro emociona a torcida na Vila Belmiro com atuação brilhante</p>
+                        <time class="news-card__date" datetime="2026-03-23">23 de Março, 2026</time>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Standings Table (Right) -->
+            <aside class="standings" id="standings">
+                <div class="standings__header">
+                    <h3 class="standings__title">
+                        <span class="standings__icon">🏆</span>
+                        Brasileirão Série A
+                    </h3>
+                    <span class="standings__year">2026</span>
+                </div>
+                <table class="standings__table" id="standings-table">
+                    <thead>
+                        <tr>
+                            <th class="col-pos">#</th>
+                            <th class="col-club">Clube</th>
+                            <th class="col-pts">P</th>
+                            <th class="col-w">V</th>
+                            <th class="col-d">E</th>
+                            <th class="col-l">D</th>
+                            <th class="col-gd">SG</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standings-body">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+                <div class="standings__legend">
+                    <div class="legend-item">
+                        <span class="legend-dot legend-dot--libertadores"></span> Libertadores
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot legend-dot--sulamericana"></span> Sul-Americana
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+        <div class="footer__inner">
+            <div class="footer__brand">
+                <span class="logo__icon">⚡</span>
+                <span class="logo__text">Sport<span class="logo__accent">Pulse</span></span>
+            </div>
+            <p class="footer__copy">&copy; 2026 SportPulse. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
