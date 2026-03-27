@@ -3,21 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SportPulse - Sua plataforma completa de notícias esportivas. Futebol, NBA, Vôlei e muito mais.">
-    <title>SportPulse | Notícias Esportivas</title>
+    <meta name="description" content="SportPulse - Sua plataforma completa de notícias esportivas ao vivo. Futebol, NBA, Vôlei e muito mais.">
+    <title>SportPulse | Notícias Esportivas ao Vivo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- ===== BREAKING NEWS TICKER ===== -->
+    <div class="ticker" id="ticker">
+        <div class="ticker__label">
+            <span class="ticker__live-dot"></span>
+            AO VIVO
+        </div>
+        <div class="ticker__track">
+            <div class="ticker__content" id="ticker-content">
+                <span class="ticker__item">⚽ Flamengo 2 x 1 Vasco — Gol de Pedro aos 87'</span>
+                <span class="ticker__separator">●</span>
+                <span class="ticker__item">🏀 Lakers 112 x 108 Celtics — LeBron com 38 pontos</span>
+                <span class="ticker__separator">●</span>
+                <span class="ticker__item">🏐 Brasil 3 x 2 Itália — Classificação garantida</span>
+                <span class="ticker__separator">●</span>
+                <span class="ticker__item">⚽ Palmeiras anuncia contratação de destaque europeu</span>
+                <span class="ticker__separator">●</span>
+                <span class="ticker__item">🏀 NBA: Playoffs começam na próxima semana</span>
+                <span class="ticker__separator">●</span>
+                <span class="ticker__item">⚽ Seleção Brasileira convocada para eliminatórias</span>
+                <span class="ticker__separator">●</span>
+            </div>
+        </div>
+    </div>
 
     <!-- ===== HEADER ===== -->
     <header class="header" id="header">
         <div class="header__inner">
             <!-- Logo + Navigation -->
             <div class="header__left">
-                <a href="#" class="header__logo" id="logo">
+                <a href="#" class="header__logo" id="logo" data-category="all">
                     <span class="logo__icon">⚡</span>
                     <span class="logo__text">Sport<span class="logo__accent">Pulse</span></span>
                 </a>
@@ -30,6 +54,10 @@
                     </a>
                     <a href="#" class="nav__link" data-category="volei">
                         <span class="nav__icon">🏐</span> Vôlei
+                    </a>
+                    <a href="#" class="nav__link" data-category="ao-vivo">
+                        <span class="nav__icon">📺</span> Ao Vivo
+                        <span class="nav__live-badge">LIVE</span>
                     </a>
                 </nav>
             </div>
@@ -88,8 +116,58 @@
     <!-- ===== MAIN CONTENT ===== -->
     <main class="main">
 
+        <!-- ===== HERO / FEATURED VIDEO SECTION ===== -->
+        <section class="hero targetable" id="hero" data-category="futebol">
+            <div class="hero__video-wrapper" id="hero-video-wrapper">
+                <div class="hero__video-bg" style="background-image: url('img/news1.png')"></div>
+                <div class="hero__video-overlay"></div>
+                
+                <!-- Animated particles -->
+                <div class="hero__particles" id="hero-particles"></div>
+
+                <div class="hero__content reveal">
+                    <div class="hero__live-indicator">
+                        <span class="live-dot"></span>
+                        <span>AO VIVO</span>
+                    </div>
+                    <h1 class="hero__title">Memphis Depay é denunciado no STJD por uso de celular no banco</h1>
+                    <p class="hero__subtitle">Atacante holandês do Corinthians corre o risco de pegar até seis jogos de suspensão e sofrer multa após episódio contra o Flamengo no Brasileirão.</p>
+                    <div class="hero__meta">
+                        <span class="hero__badge">🔴 Futebol</span>
+                        <time class="hero__date" datetime="2026-03-26">26 de Março, 2026</time>
+                        <span class="hero__viewers">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            12.4k assistindo
+                        </span>
+                    </div>
+                    <button class="hero__play-btn" id="hero-play-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Assistir Agora
+                    </button>
+                </div>
+
+                <!-- Video progress bar -->
+                <div class="hero__progress">
+                    <div class="hero__progress-bar" id="hero-progress-bar"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== LIVE SCORES BAR ===== -->
+        <section class="live-scores reveal" id="live-scores">
+            <div class="live-scores__header">
+                <h3 class="live-scores__title">
+                    <span class="live-dot"></span>
+                    Jogos ao Vivo
+                </h3>
+            </div>
+            <div class="live-scores__grid" id="live-scores-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
         <!-- Section Label -->
-        <div class="section-header" id="section-header">
+        <div class="section-header reveal" id="section-header">
             <div class="section-header__inner">
                 <h2 class="section-title">
                     <span class="section-title__bar"></span>
@@ -102,53 +180,69 @@
         <div class="content-wrapper">
             <!-- News Grid (Left) -->
             <section class="news-grid" id="news-grid">
-                <article class="news-card" id="news-card-1">
+                <article class="news-card reveal targetable" id="news-card-1" data-category="futebol">
                     <div class="news-card__image" style="background-image: url('img/news1.png')"></div>
                     <div class="news-card__overlay"></div>
                     <div class="news-card__content">
                         <span class="news-card__badge">Futebol</span>
-                        <h3 class="news-card__title">Flamengo vence clássico e assume a liderança do Brasileirão</h3>
-                        <p class="news-card__subtitle">Rubro-Negro domina o jogo e marca dois gols decisivos nos minutos finais</p>
-                        <time class="news-card__date" datetime="2026-03-26">26 de Março, 2026</time>
+                        <h3 class="news-card__title">Vitória do Palmeiras na final do Campeonato Paulista anima a torcida</h3>
+                        <p class="news-card__subtitle">Verdão bate Novorizontino e segue firme na busca pelo título estadual sob o comando e organização impecável.</p>
+                        <div class="news-card__footer">
+                            <time class="news-card__date" datetime="2026-03-26">26 de Março, 2026</time>
+                            <span class="news-card__read-time">3 min de leitura</span>
+                        </div>
                     </div>
+                    <div class="news-card__shine"></div>
                 </article>
 
-                <article class="news-card" id="news-card-2">
+                <article class="news-card reveal targetable" id="news-card-2" data-category="nba">
                     <div class="news-card__image" style="background-image: url('img/news2.png')"></div>
                     <div class="news-card__overlay"></div>
                     <div class="news-card__content">
                         <span class="news-card__badge badge--nba">NBA</span>
-                        <h3 class="news-card__title">Lakers surpreendem e batem os Celtics em jogo histórico</h3>
-                        <p class="news-card__subtitle">LeBron lidera com triple-double espetacular e quebrando recordes na temporada</p>
-                        <time class="news-card__date" datetime="2026-03-25">25 de Março, 2026</time>
+                        <h3 class="news-card__title">Luka Doncic comanda vitória dos Lakers sobre os Nuggets na prorrogação</h3>
+                        <p class="news-card__subtitle">Astro converte arremesso decisivo e dá a quinta vitória consecutiva ao time em jogo espetacular na arena.</p>
+                        <div class="news-card__footer">
+                            <time class="news-card__date" datetime="2026-03-25">25 de Março, 2026</time>
+                            <span class="news-card__read-time">4 min de leitura</span>
+                        </div>
                     </div>
+                    <div class="news-card__shine"></div>
                 </article>
 
-                <article class="news-card" id="news-card-3">
+                <article class="news-card reveal targetable" id="news-card-3" data-category="volei">
                     <div class="news-card__image" style="background-image: url('img/news3.png')"></div>
                     <div class="news-card__overlay"></div>
                     <div class="news-card__content">
                         <span class="news-card__badge badge--volei">Vôlei</span>
-                        <h3 class="news-card__title">Brasil garante vaga nas Olimpíadas após vitória emocionante</h3>
-                        <p class="news-card__subtitle">Seleção brasileira vira o jogo no tie-break e garante classificação em Paris</p>
-                        <time class="news-card__date" datetime="2026-03-24">24 de Março, 2026</time>
+                        <h3 class="news-card__title">Definidos os confrontos polêmicos das quartas da Superliga Feminina</h3>
+                        <p class="news-card__subtitle">Minas enfrentará o Maringá, enquanto Fluminense pegará o Osasco em duelos muito aguardados pelo público nacional.</p>
+                        <div class="news-card__footer">
+                            <time class="news-card__date" datetime="2026-03-24">24 de Março, 2026</time>
+                            <span class="news-card__read-time">5 min de leitura</span>
+                        </div>
                     </div>
+                    <div class="news-card__shine"></div>
                 </article>
 
-                <article class="news-card" id="news-card-4">
+                <article class="news-card reveal targetable" id="news-card-4" data-category="nba">
                     <div class="news-card__image" style="background-image: url('img/news4.png')"></div>
                     <div class="news-card__overlay"></div>
                     <div class="news-card__content">
-                        <span class="news-card__badge">Futebol</span>
-                        <h3 class="news-card__title">Neymar retorna aos gramados e marca em estreia pelo Santos</h3>
-                        <p class="news-card__subtitle">Craque brasileiro emociona a torcida na Vila Belmiro com atuação brilhante</p>
-                        <time class="news-card__date" datetime="2026-03-23">23 de Março, 2026</time>
+                        <span class="news-card__badge badge--nba">NBA</span>
+                        <h3 class="news-card__title">Gui Santos faz 31 pontos na NBA e renova com os Warriors</h3>
+                        <p class="news-card__subtitle">Craque brasileiro tem atuação de gala e se consolida na maior liga de basquete assinando contrato milionário.</p>
+                        <div class="news-card__footer">
+                            <time class="news-card__date" datetime="2026-03-23">23 de Março, 2026</time>
+                            <span class="news-card__read-time">3 min de leitura</span>
+                        </div>
                     </div>
+                    <div class="news-card__shine"></div>
                 </article>
             </section>
 
             <!-- Standings Table (Right) -->
-            <aside class="standings" id="standings">
+            <aside class="standings reveal targetable" id="standings" data-category="futebol">
                 <div class="standings__header">
                     <h3 class="standings__title">
                         <span class="standings__icon">🏆</span>
@@ -182,16 +276,241 @@
                 </div>
             </aside>
         </div>
+
+        <!-- ===== LIVE VIDEOS SECTION ===== -->
+        <section class="live-videos reveal" id="live-videos">
+            <div class="section-header">
+                <div class="section-header__inner">
+                    <h2 class="section-title">
+                        <span class="section-title__bar"></span>
+                        <span class="live-dot"></span>
+                        Transmissões ao Vivo
+                    </h2>
+                    <p class="section-subtitle">Assista aos jogos e programas esportivos em tempo real</p>
+                </div>
+            </div>
+            <div class="live-videos__grid" id="live-videos-grid">
+                <!-- Video Card 1 -->
+                <div class="video-card targetable" id="video-card-1" data-category="futebol">
+                    <div class="video-card__thumbnail" style="background-image: url('img/news1.png')">
+                        <div class="video-marquee">
+                            <div class="video-marquee__track">
+                                <span>AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • </span>
+                            </div>
+                        </div>
+                        <div class="video-card__overlay"></div>
+                        <div class="video-card__play">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        </div>
+                        <div class="video-card__live-badge">
+                            <span class="live-dot"></span> AO VIVO
+                        </div>
+                        <div class="video-card__viewers">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            8.2k
+                        </div>
+                        <div class="video-card__duration">LIVE</div>
+                    </div>
+                    <div class="video-card__info">
+                        <h4 class="video-card__title">Brasileirão: Flamengo x Vasco — Transmissão Completa</h4>
+                        <p class="video-card__channel">SportPulse TV</p>
+                        <div class="video-card__meta">
+                            <span class="video-card__sport">⚽ Futebol</span>
+                            <span>Iniciou há 45min</span>
+                        </div>
+                    </div>
+                    <!-- Animated border glow -->
+                    <div class="video-card__glow"></div>
+                </div>
+
+                <!-- Video Card 2 -->
+                <div class="video-card targetable" id="video-card-2" data-category="nba">
+                    <div class="video-card__thumbnail" style="background-image: url('img/news2.png')">
+                        <div class="video-marquee">
+                            <div class="video-marquee__track">
+                                <span>AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • </span>
+                            </div>
+                        </div>
+                        <div class="video-card__overlay"></div>
+                        <div class="video-card__play">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        </div>
+                        <div class="video-card__live-badge">
+                            <span class="live-dot"></span> AO VIVO
+                        </div>
+                        <div class="video-card__viewers">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            15.1k
+                        </div>
+                        <div class="video-card__duration">LIVE</div>
+                    </div>
+                    <div class="video-card__info">
+                        <h4 class="video-card__title">NBA: Lakers vs Celtics — Game Highlights</h4>
+                        <p class="video-card__channel">SportPulse TV</p>
+                        <div class="video-card__meta">
+                            <span class="video-card__sport">🏀 NBA</span>
+                            <span>Iniciou há 1h20min</span>
+                        </div>
+                    </div>
+                    <div class="video-card__glow"></div>
+                </div>
+
+                <!-- Video Card 3 -->
+                <div class="video-card targetable" id="video-card-3" data-category="volei">
+                    <div class="video-card__thumbnail" style="background-image: url('img/news3.png')">
+                        <div class="video-marquee">
+                            <div class="video-marquee__track">
+                                <span>EM BREVE • EM BREVE • EM BREVE • EM BREVE • EM BREVE • EM BREVE • EM BREVE • EM BREVE • EM BREVE • </span>
+                            </div>
+                        </div>
+                        <div class="video-card__overlay"></div>
+                        <div class="video-card__play">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        </div>
+                        <div class="video-card__live-badge video-card__live-badge--upcoming">
+                            ⏳ EM BREVE
+                        </div>
+                        <div class="video-card__duration">19:00</div>
+                    </div>
+                    <div class="video-card__info">
+                        <h4 class="video-card__title">Superliga: Brasil x Itália — Semifinal ao Vivo</h4>
+                        <p class="video-card__channel">SportPulse TV</p>
+                        <div class="video-card__meta">
+                            <span class="video-card__sport">🏐 Vôlei</span>
+                            <span>Começa às 19:00</span>
+                        </div>
+                    </div>
+                    <div class="video-card__glow"></div>
+                </div>
+
+                <!-- Video Card 4 -->
+                <div class="video-card targetable" id="video-card-4" data-category="futebol">
+                    <div class="video-card__thumbnail" style="background-image: url('img/news4.png')">
+                        <div class="video-marquee">
+                            <div class="video-marquee__track">
+                                <span>AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • AO VIVO • </span>
+                            </div>
+                        </div>
+                        <div class="video-card__overlay"></div>
+                        <div class="video-card__play">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        </div>
+                        <div class="video-card__live-badge">
+                            <span class="live-dot"></span> AO VIVO
+                        </div>
+                        <div class="video-card__viewers">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            5.7k
+                        </div>
+                        <div class="video-card__duration">LIVE</div>
+                    </div>
+                    <div class="video-card__info">
+                        <h4 class="video-card__title">Mesa Redonda: Análise Completa da Rodada</h4>
+                        <p class="video-card__channel">SportPulse Debate</p>
+                        <div class="video-card__meta">
+                            <span class="video-card__sport">🎙️ Programa</span>
+                            <span>Iniciou há 30min</span>
+                        </div>
+                    </div>
+                    <div class="video-card__glow"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TRENDING SECTION ===== -->
+        <section class="trending reveal" id="trending">
+            <div class="section-header">
+                <div class="section-header__inner">
+                    <h2 class="section-title">
+                        <span class="section-title__bar"></span>
+                        🔥 Trending
+                    </h2>
+                    <p class="section-subtitle">Os assuntos mais comentados agora</p>
+                </div>
+            </div>
+            <div class="trending__grid" id="trending-grid">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ===== STATS SECTION ===== -->
+        <section class="stats-bar reveal" id="stats-bar">
+            <div class="stat-item">
+                <span class="stat-item__number" data-target="2847">0</span>
+                <span class="stat-item__label">Notícias Publicadas</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-item__number" data-target="156">0</span>
+                <span class="stat-item__label">Jogos ao Vivo Hoje</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-item__number" data-target="45200">0</span>
+                <span class="stat-item__label">Espectadores Online</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-item__number" data-target="384">0</span>
+                <span class="stat-item__label">Jornalistas Parceiros</span>
+            </div>
+        </section>
+
     </main>
 
     <!-- ===== FOOTER ===== -->
     <footer class="footer" id="footer">
-        <div class="footer__inner">
-            <div class="footer__brand">
-                <span class="logo__icon">⚡</span>
-                <span class="logo__text">Sport<span class="logo__accent">Pulse</span></span>
+        <div class="footer__top">
+            <div class="footer__inner">
+                <div class="footer__brand-col">
+                    <div class="footer__brand">
+                        <span class="logo__icon">⚡</span>
+                        <span class="logo__text">Sport<span class="logo__accent">Pulse</span></span>
+                    </div>
+                    <p class="footer__description">Sua plataforma completa de notícias esportivas ao vivo. Coberturas, análises e transmissões 24 horas por dia.</p>
+                    <div class="footer__social">
+                        <a href="#" class="social-link" aria-label="Twitter/X">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Telegram">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer__links-col">
+                    <h4 class="footer__col-title">Esportes</h4>
+                    <a href="#" class="footer__link">Futebol</a>
+                    <a href="#" class="footer__link">NBA</a>
+                    <a href="#" class="footer__link">Vôlei</a>
+                    <a href="#" class="footer__link">Tênis</a>
+                    <a href="#" class="footer__link">MMA</a>
+                </div>
+                <div class="footer__links-col">
+                    <h4 class="footer__col-title">Plataforma</h4>
+                    <a href="#" class="footer__link">Ao Vivo</a>
+                    <a href="#" class="footer__link">Destaques</a>
+                    <a href="#" class="footer__link">Podcasts</a>
+                    <a href="#" class="footer__link">Estatísticas</a>
+                    <a href="#" class="footer__link">Aplicativo</a>
+                </div>
+                <div class="footer__links-col">
+                    <h4 class="footer__col-title">Empresa</h4>
+                    <a href="#" class="footer__link">Sobre nós</a>
+                    <a href="#" class="footer__link">Carreiras</a>
+                    <a href="#" class="footer__link">Contato</a>
+                    <a href="#" class="footer__link">Termos</a>
+                    <a href="#" class="footer__link">Privacidade</a>
+                </div>
             </div>
-            <p class="footer__copy">&copy; 2026 SportPulse. Todos os direitos reservados.</p>
+        </div>
+        <div class="footer__bottom">
+            <div class="footer__inner">
+                <p class="footer__copy">&copy; 2026 SportPulse. Todos os direitos reservados.</p>
+                <p class="footer__made">Feito com ❤️ para fãs de esportes</p>
+            </div>
         </div>
     </footer>
 

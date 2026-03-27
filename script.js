@@ -124,23 +124,61 @@ function initLogin() {
     }
 }
 
-// ===== NAVIGATION =====
+// ===== NAVIGATION & FILTERING =====
 function initNavigation() {
-    const navLinks = document.querySelectorAll('.nav__link');
+    const navLinks = document.querySelectorAll('.nav__link, #logo');
 
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
 
-            // Remove active from all
-            navLinks.forEach(l => l.classList.remove('nav__link--active'));
-            // Add to clicked
-            link.classList.add('nav__link--active');
+            // Handle active states
+            if (link.classList.contains('nav__link')) {
+                document.querySelectorAll('.nav__link').forEach(l => l.classList.remove('nav__link--active'));
+                link.classList.add('nav__link--active');
+            } else {
+                document.querySelectorAll('.nav__link').forEach(l => l.classList.remove('nav__link--active'));
+            }
 
             const category = link.dataset.category;
-            showToast(`📰 Seção "${capitalize(category)}" selecionada`, 'info');
+            filterCategory(category);
+
+            if (category !== 'all') {
+                const displayCat = category === 'nba' ? 'NBA' : capitalize(category);
+                showToast(`📰 Filtrando por "${displayCat}"`, 'info');
+            } else {
+                showToast(`📰 Exibindo todas as seções`, 'info');
+            }
         });
     });
+}
+
+function filterCategory(category) {
+    const targets = document.querySelectorAll('.targetable');
+    
+    targets.forEach(target => {
+        if (category === 'all' || target.dataset.category === category) {
+            target.classList.remove('hidden-item');
+            
+            // Retrigger reveal animation if applicable
+            if (target.classList.contains('reveal')) {
+                target.classList.remove('active');
+                setTimeout(() => target.classList.add('active'), 50);
+            }
+        } else {
+            target.classList.add('hidden-item');
+        }
+    });
+
+    // Special logic for standings table (only for futebol)
+    const standings = document.getElementById('standings');
+    if (standings) {
+        if (category === 'futebol' || category === 'all') {
+            standings.classList.remove('hidden-item');
+        } else {
+            standings.classList.add('hidden-item');
+        }
+    }
 }
 
 // ===== HEADER SCROLL EFFECT =====
@@ -202,6 +240,90 @@ function capitalize(str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+// ===== ANIMATE STATS =====
+function animateStats() {
+    const statElements = document.querySelectorAll('.stat-item__number');
+    if (!statElements.length) return;
+
+    let animated = false;
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !animated) {
+                animated = true;
+                statElements.forEach(el => {
+                    const target = parseInt(el.getAttribute('data-target'), 10);
+                    const duration = 2000;
+                    const step = target / (duration / 16);
+                    let current = 0;
+
+                    const updateCounter = () => {
+                        current += step;
+                        if (current < target) {
+                            el.textContent = Math.ceil(current).toLocaleString('pt-BR');
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            if (target >= 10000) {
+                                el.textContent = (target / 1000).toFixed(1) + 'k';
+                            } else {
+                                el.textContent = target.toLocaleString('pt-BR');
+                            }
+                        }
+                    };
+                    updateCounter();
+                });
+            }
+        });
+    }, { threshold: 0.5 });
+
+    const statsSection = document.getElementById('stats-bar');
+    if (statsSection) observer.observe(statsSection);
+}
+
+// ===== TICKER DUPLICATION =====
+function initTicker() {
+    const track = document.querySelector('.ticker__track');
+    const content = document.getElementById('ticker-content');
+    if (track && content) {
+        const clone = content.cloneNode(true);
+        clone.id = 'ticker-content-clone';
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+    }
+}
+
+// ===== MARQUEE DUPLICATION (Vídeos Ao Vivo) =====
+function initMarquees() {
+    const tracks = document.querySelectorAll('.video-marquee__track');
+    tracks.forEach(track => {
+        const span = track.querySelector('span');
+        if (span) {
+            const clone = span.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            track.appendChild(clone);
+        }
+    });
+}
+
+// ===== REVEAL ON SCROLL =====
+function initReveal() {
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+    });
+
+    reveals.forEach(reveal => {
+        observer.observe(reveal);
+    });
+}
+
 // ===== INITIALIZE =====
 document.addEventListener('DOMContentLoaded', () => {
     populateStandings();
@@ -209,4 +331,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initHeaderScroll();
     initNewsCards();
+    initTicker();
+    initMarquees();
+    initReveal();
+    animateStats();
 });
